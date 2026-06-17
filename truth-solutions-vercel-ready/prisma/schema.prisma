@@ -1,0 +1,48 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model ConsultationInquiry {
+  id              String   @id @default(cuid())
+  fullName        String
+  companyName     String
+  contactNumber   String
+  email           String
+  propertyType    String
+  city            String
+  address         String
+  requirement     String
+  guardsRequired  Int
+  needCctv        String
+  needDrone       String
+  preferredDate   String
+  preferredTime   String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([email])
+  @@index([city])
+  @@index([createdAt])
+}
+
+model CareerApplication {
+  id          String   @id @default(cuid())
+  name        String
+  mobile      String
+  city        String
+  experience  String
+  resumeName  String?
+  resumeSize  Int?
+  resumeType  String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([mobile])
+  @@index([city])
+  @@index([createdAt])
+}
